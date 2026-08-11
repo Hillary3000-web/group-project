@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Founders — Considered gadgets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader">
+    <div class="preload-inner">
+      <span class="preload-eyebrow">404 Founders</span>
+      <div class="preload-line">
+        <span id="typed-text"></span><span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- ============ FLOATING NAV ============ -->
+  <nav class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="404 Founders home">
+      <span class="dot"></span>
+      <span class="logo-text">404 Founders</span>
+    </a>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#deals">Deals</a>
+      <a href="#top">Home</a>
+    </div>
+    <div class="nav-actions">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="text" placeholder="Search" oninput="applyFilters()" aria-label="Search products">
+      </div>
+      <button class="cart-btn" type="button" onclick="openCart()" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="9" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <h1>Gadgets, considered<br>down to the <span class="hl">last detail.</span></h1>
+    <p class="sub">Five essentials worth carrying. Honest specs, fair naira prices, and nothing you don't need.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">Shop the lineup</a>
+      <a href="#deals" class="btn-ghost">Today's offer &rarr;</a>
+    </div>
+  </header>
+
+  <!-- perks ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Hillary Chukwuma Prince</span><span>/</span>
+      <span>Hyacinth Chukwubuikem Joel</span><span>/</span>
+      <span>Idika Blessing Uduma</span><span>/</span>
+      <span>Ibe Precious Chimezie</span><span>/</span>
+      <span>Ibe Sochima Abumchi</span><span>/</span>
+      <span>Humble Worthy Chinem</span><span>/</span>
+      <span>Pay on delivery</span><span>/</span>
+      <span>Verified stock</span><span>/</span>
+      <span>Hillary Chukwuma Prince</span><span>/</span>
+      <span>Hyacinth Chukwubuikem Joel</span><span>/</span>
+      <span>Idika Blessing Uduma</span><span>/</span>
+      <span>Ibe Precious Chimezie</span><span>/</span>
+      <span>Ibe Sochima Abumchi</span><span>/</span>
+      <span>Humble Worthy Chinem</span><span>/</span>
+      <span>Pay on delivery</span><span>/</span>
+      <span>Verified stock</span><span>/</span>
+    </div>
+  </div>
+
+  <!-- ============ FLASH DEAL ============ -->
+  <section class="deal" id="deals" style="scroll-margin-top:96px">
+    <div class="deal-left">
+      <span class="deal-tag">Today only</span>
+      <h2>10% off the full lineup until midnight.</h2>
+      <p>Prices shown are before discount.</p>
+    </div>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="cd-box"><span id="cd-h">00</span><small>hrs</small></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-box"><span id="cd-m">00</span><small>min</small></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-box"><span id="cd-s">00</span><small>sec</small></div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <main class="shop" id="shop" style="scroll-margin-top:96px">
+    <div class="shop-head">
+      <div>
+        <span class="eyebrow">The lineup</span>
+        <h2>Five, done right.</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-cat="all" onclick="setCat('all', this)">All</button>
+        <button class="chip" data-cat="phones" onclick="setCat('phones', this)">Phones</button>
+        <button class="chip" data-cat="audio" onclick="setCat('audio', this)">Audio</button>
+        <button class="chip" data-cat="wearables" onclick="setCat('wearables', this)">Wearables</button>
+        <button class="chip" data-cat="power" onclick="setCat('power', this)">Power</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="no-results" id="noResults" hidden>Nothing matches that search. Try another term.</p>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-left">
+      <div class="foot-brand"><span class="dot"></span> 404 Founders</div>
+      <p>Built with HTML, CSS &amp; JavaScript &middot; &copy; <span id="year"></span></p>
+    </div>
+    <div class="credits">
+      <span class="credits-label">Made by Group 9</span>
+      <ul class="credits-list" id="creditsList"></ul>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="scrim" onclick="closeCart()"></div>
+  <aside class="drawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <span class="count" id="drawerCount">0 items</span>
+      <button class="close" type="button" onclick="closeCart()" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartBody"></div>
+  </aside>
+
+  <!-- toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ---------- Group 9 members ---------- */
+    const MEMBERS = [
+      "Hillary Chukwuma Prince",
+      "Hyacinth Chukwubuikem Joel",
+      "Idika Blessing Uduma",
+      "Ibe Precious Chimezie",
+      "Ibe Sochima Abumchi",
+      "Humble Worthy Chinem",
+    ];
+
+    /* ---------- Catalogue ---------- */
+    const PRODUCTS = {
+      1: { name: "Nova X Pro",          cat: "phones",    price: 685000, rating: 4.7, spec: '6.7" OLED · 256GB · 5G',  chips: ["5G","256GB","120Hz"],   icon: "phone",   hot: true  },
+      2: { name: "Pulse Buds",          cat: "audio",     price: 74500,  rating: 4.5, spec: "ANC · 32h battery · USB-C", chips: ["ANC","USB-C"],         icon: "buds",    hot: false },
+      3: { name: "Chrono S2 Watch",     cat: "wearables", price: 129000, rating: 4.6, spec: "AMOLED · GPS · SpO2",      chips: ["GPS","SpO2"],           icon: "watch",   hot: true  },
+      4: { name: "Volt 20K Power Bank", cat: "power",     price: 42000,  rating: 4.8, spec: "20000mAh · 65W · PD",      chips: ["65W","PD"],             icon: "battery", hot: false },
+      5: { name: "Boom Mini Speaker",   cat: "audio",     price: 58000,  rating: 4.4, spec: "IPX7 · 24h play · BT 5.3", chips: ["IPX7","BT 5.3"],        icon: "speaker", hot: false },
+    };
+
+    let cart = {};
+    let currentCat = "all";
+    let query = "";
+
+    function naira(n) { return "₦" + n.toLocaleString("en-NG"); }
+
+    function icon(name, size) {
+      size = size || 44;
+      const s = 'stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+      const map = {
+        phone:   `<rect x="7" y="2" width="10" height="20" rx="2.5" ${s}/><line x1="11" y1="18.5" x2="13" y2="18.5" ${s}/>`,
+        buds:    `<path d="M8 4a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V7" ${s}/><path d="M16 4a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V7" ${s}/>`,
+        watch:   `<rect x="7" y="7" width="10" height="10" rx="3" ${s}/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4" ${s}/>`,
+        battery: `<rect x="3" y="8" width="16" height="8" rx="2" ${s}/><line x1="21" y1="11" x2="21" y2="13" ${s}/><path d="M11 9l-2 3h3l-2 3" ${s}/>`,
+        speaker: `<rect x="6" y="2" width="12" height="20" rx="2.5" ${s}/><circle cx="12" cy="15" r="3.2" ${s}/><circle cx="12" cy="6.5" r="1" ${s}/>`,
+      };
+      return `<svg viewBox="0 0 24 24" width="${size}" height="${size}">${map[name] || ""}</svg>`;
+    }
+
+    function stars(r) {
+      const full = Math.round(r);
+      let out = "";
+      for (let i = 1; i <= 5; i++) out += `<span class="${i <= full ? 'on' : ''}">★</span>`;
+      return `<span class="stars">${out}</span><span class="rnum">${r.toFixed(1)}</span>`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const entries = Object.entries(PRODUCTS).filter(([id, p]) => {
+        const okCat = currentCat === "all" || p.cat === currentCat;
+        const okQ = p.name.toLowerCase().includes(query) || p.spec.toLowerCase().includes(query);
+        return okCat && okQ;
+      });
+      document.getElementById("noResults").hidden = entries.length !== 0;
+      grid.innerHTML = entries.map(([id, p], i) => `
+        <article class="card" style="--d:${i * 55}ms">
+          <div class="thumb">
+            ${p.hot ? '<span class="flag">Popular</span>' : ''}
+            <span class="num">${String(id).padStart(2,'0')}</span>
+            <div class="ic">${icon(p.icon)}</div>
+          </div>
+          <div class="body">
+            <div class="rating">${stars(p.rating)}</div>
+            <h3>${p.name}</h3>
+            <p class="spec">${p.spec}</p>
+            <div class="chips">${p.chips.map(c => `<span>${c}</span>`).join("")}</div>
+          </div>
+          <div class="foot">
+            <span class="price">${naira(p.price)}</span>
+            <button class="add" type="button" onclick="addToCart(${id})">
+              Add
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </article>`).join("");
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".card").forEach(c => io.observe(c));
+      });
+    }
+
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrid();
+    }
+    function applyFilters() {
+      query = document.getElementById("searchInput").value.trim().toLowerCase();
+      renderGrid();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart(); bumpBadge();
+      showToast(PRODUCTS[id].name + " added");
+    }
+    function inc(id)        { cart[id] = (cart[id] || 0) + 1; renderCart(); bumpBadge(); }
+    function dec(id)        { cart[id]--; if (cart[id] < 1) delete cart[id]; renderCart(); }
+    function removeItem(id) { delete cart[id]; renderCart(); }
+    function clearCart()    { cart = {}; renderCart(); }
+
+    function openCart()  { document.body.classList.add("drawer-open"); }
+    function closeCart() { document.body.classList.remove("drawer-open"); }
+    function checkout(btn) { btn.textContent = "Order placed ✓"; btn.disabled = true; }
+
+    function bumpBadge() {
+      const b = document.getElementById("badge");
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function renderCart() {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      const total = Object.entries(cart).reduce((s, [id, q]) => s + PRODUCTS[id].price * q, 0);
+      document.getElementById("badge").textContent = count;
+      document.getElementById("drawerCount").textContent = count + (count === 1 ? " item" : " items");
+      const body = document.getElementById("cartBody");
+      if (count === 0) {
+        body.innerHTML = `
+          <div class="empty">
+            <div class="empty-ic">${icon("battery", 38)}</div>
+            <p>Your cart is empty.</p>
+            <button class="link" type="button" onclick="closeCart()">Browse gadgets &rarr;</button>
+          </div>`;
+        return;
+      }
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const p = PRODUCTS[id];
+        return `
+          <div class="item">
+            <div class="item-ic">${icon(p.icon, 24)}</div>
+            <div class="item-main">
+              <span class="item-name">${p.name}</span>
+              <span class="item-price">${naira(p.price)}</span>
+            </div>
+            <div class="qty">
+              <button type="button" onclick="dec(${id})" aria-label="Decrease">&minus;</button>
+              <span class="qn">${qty}</span>
+              <button type="button" onclick="inc(${id})" aria-label="Increase">+</button>
+            </div>
+            <button class="rm" type="button" onclick="removeItem(${id})" aria-label="Remove">&times;</button>
+          </div>`;
+      }).join("");
+      body.innerHTML = `
+        <div class="items">${items}</div>
+        <div class="drawer-foot">
+          <div class="total-row"><span>Total</span><span class="total">${naira(total)}</span></div>
+          <button class="checkout" type="button" onclick="checkout(this)">Checkout</button>
+          <button class="clear" type="button" onclick="clearCart()">Clear cart</button>
+        </div>`;
+    }
+
+    function tick() {
+      const now = new Date();
+      const end = new Date(now); end.setHours(24, 0, 0, 0);
+      let diff = Math.max(0, Math.floor((end - now) / 1000));
+      document.getElementById("cd-h").textContent = String(Math.floor(diff / 3600)).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(diff % 60).padStart(2, "0");
+    }
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 20);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("creditsList").innerHTML =
+      MEMBERS.length
+        ? MEMBERS.map(m => `<li>${m}</li>`).join("")
+        : '<li>FUTO &middot; B.Tech Computer Science</li>';
+    renderGrid();
+    renderCart();
+    tick(); setInterval(tick, 1000);
+
+    /* ---------- Preloader typewriter ---------- */
+    (function preloader() {
+      const message = "Welcome to Group 9 Project";
+      const target = document.getElementById("typed-text");
+      const box = document.getElementById("preloader");
+      let i = 0;
+      const speed = 65;
+
+      function type() {
+        if (i < message.length) {
+          target.textContent += message.charAt(i++);
+          setTimeout(type, speed);
+        } else {
+          setTimeout(() => {
+            box.classList.add("slide-up");
+            document.body.classList.remove("loading");
+            setTimeout(() => { box.style.display = "none"; }, 1000);
+          }, 700);
+        }
+      }
+      setTimeout(type, 350);
+    })();
+  </script>
+</body>
+</html>
